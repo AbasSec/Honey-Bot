@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+data/*.db
+data/ssh_host_rsa_key
+payloads/*.raw
+.env
+.venv/

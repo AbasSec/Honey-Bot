@@ -1,0 +1,19 @@
+services:
+  honeybot:
+    build: .
+    image: honeybot:latest
+    container_name: honeybot_server
+    restart: always
+    ports:
+      - "2222:2222" # SSH
+      - "2121:2121" # FTP
+      - "8080:8080" # HTTP
+      - "5000:5000" # Web Dashboard
+    volumes:
+      - ./data:/app/data
+      - ./payloads:/app/payloads
+    environment:
+      - DB_PATH=data/honeybot.db
+      - PAYLOAD_DIR=payloads/
+      - SSH_KEY_PATH=data/ssh_host_rsa_key
+      # - ABUSEIPDB_API_KEY=your_api_key_here
